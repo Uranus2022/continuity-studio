@@ -4,9 +4,17 @@ Continuity Studio is an AI-filmmaking workspace built around **persistent story 
 
 The demo project is **The Message From Tomorrow**, a 12-shot continuity test.
 
+## Portfolio case study and project status
+
+[Explore the interactive case study](https://muse.ai/s/continuity-studio-case-study-xnxi6xch2xlpwx0xb/4Yb5keIQxt2fMkgfT9dLu0NbczAjkPrTsgkpneQ_Peg) · [Ora Studio](https://muse.ai/s/ora-studio-xwxc6xcgxtxlx0jxww/o_Xh62uY9HT0Re67KdysNmMoVaMlsFRn9_HbJx0tNDo)
+
+This repository contains an AI-assisted, build-verified MVP. The public case-study page illustrates the workflow without a live backend. A public application deployment and live authenticated end-to-end testing are not part of the current portfolio release. There are no client results or production-readiness claims.
+
+Locked canon and compiled prompts communicate continuity constraints to external generators; they do not guarantee that a model will obey those constraints. Frame and take approval remain human decisions.
+
 ## Current MVP
 
-The prototype now has a live Supabase backend plus no-API frame and video workflows:
+The codebase includes a Supabase-backed architecture plus no-API frame and video workflows:
 
 - Email/password authentication
 - Per-user projects protected with Row Level Security
@@ -28,7 +36,7 @@ The prototype now has a live Supabase backend plus no-API frame and video workfl
 
 ## Run locally
 
-Requires Node.js 22+.
+Requires Node.js 22+ and a configured Supabase project. To run a local instance, provide the project URL and publishable key in `.env.local` (see `.env.example`) and apply the base schema and applicable migrations to your own development database. Review the schema and migration order before provisioning; do not use production or shared data for experiments.
 
 If you already cloned the project:
 
@@ -48,7 +56,7 @@ On first use, create an account in the app. If Supabase asks for email confirmat
 
 ## Phase 3: no-API frame workflow
 
-No OpenAI API key, API credits, or paid API account is required for the default frame workflow.
+The default frame workflow does not call a generation API or require an OpenAI API key in Continuity Studio. Your chosen external generation tool may have its own costs.
 
 For a shot:
 
@@ -61,7 +69,7 @@ For a shot:
 
 ## Phase 4: no-API video workflow
 
-Video work also requires no API key.
+The manual video workflow does not require a generation API key in Continuity Studio; external tools may charge separately.
 
 1. Make the final frame for the current shot canon.
 2. Choose duration, motion intensity, camera movement, and an optional director adjustment.
@@ -76,7 +84,7 @@ The MVP accepts video files up to 50 MB and stores them in a private `shot-video
 
 ## Supabase
 
-The live MVP database includes:
+The repository's database schema and migrations define:
 
 - `projects`
 - `assets`
@@ -95,4 +103,12 @@ Database migrations live in `supabase/migrations/`.
 
 ## Build validation
 
-GitHub Actions runs `npm install` and `npm run build` on pushes to `main` so UI and TypeScript integration errors are caught before local testing.
+GitHub Actions is configured to run `npm install` and `npm run build` on pushes to `main` and pull requests. A successful build is not equivalent to authenticated workflow, security, or production-readiness testing.
+
+## Before a production release
+
+- Verify fresh database setup and reproducible dependency installation.
+- Test authentication, user isolation, private storage, permissions and approval workflows with separate test accounts.
+- Exercise real frame/video uploads and deletion, failed uploads, and backup/restore.
+- Test prompt compilation with conflicting rules, missing references, nonconsecutive approved shots and different aspect ratios.
+- Validate deployment, accessible mobile layouts, support and recovery procedures, and third-party costs.
