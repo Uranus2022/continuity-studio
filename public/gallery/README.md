@@ -1,0 +1,3 @@
+# Continuity Studio — Worlds in Motion
+
+Independent cinematic concept gallery. Open index.html with the WebP files alongside it or run the existing Next.js application and visit /gallery/index.html. No account, database, API, or video generation is involved. All frames are original AI-generated illustrations, not a finished film, a client result or proof of continuous identity. The original app and the previous portfolio branch remain unchanged.
